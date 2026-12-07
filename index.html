@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d25">
+  <meta name="description" content="Личная страница Нурлыбека Аблаева — Hanemi. Социальные сети, немного обо мне и атмосфера японской ночи.">
+  <title>Hanemi — личная страница</title>
+  <link rel="preload" as="image" href="assets/Me-You-Moon.jpg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #100d25;
+      --panel: rgba(18, 13, 39, .78);
+      --panel-strong: rgba(20, 14, 43, .91);
+      --line: rgba(255, 169, 222, .28);
+      --pink: #ff9ed8;
+      --pink-bright: #ffb9e5;
+      --lavender: #cbb8ff;
+      --muted: #c8bddb;
+      --white: #fff4fc;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .34);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      position: relative;
+      isolation: isolate;
+      color: var(--white);
+      font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+      background: var(--bg) url("assets/Me-You-Moon.jpg") center top / cover fixed no-repeat;
+      line-height: 1.6;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(110deg, rgba(8, 7, 24, .72), rgba(13, 8, 31, .54) 48%, rgba(10, 8, 27, .70)),
+        linear-gradient(180deg, rgba(10, 7, 24, .12), rgba(10, 7, 24, .58) 62%, #0c091d 100%);
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .page-shell {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 22px 0 28px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(14, 10, 31, .68);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 36px rgba(0, 0, 0, .2);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 750;
+      letter-spacing: .09em;
+    }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgba(255, 174, 225, .65);
+      border-radius: 50%;
+      color: var(--pink-bright);
+      background: rgba(255, 148, 214, .10);
+      box-shadow: 0 0 22px rgba(255, 128, 208, .18);
+      font-size: 1.3rem;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-links a {
+      padding: 7px 13px;
+      border-radius: 999px;
+      color: #eadcf2;
+      text-decoration: none;
+      font-size: .92rem;
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible {
+      color: var(--white);
+      background: rgba(255, 153, 216, .15);
+      outline: none;
+    }
+
+    .hero {
+      position: relative;
+      padding: clamp(42px, 7vw, 82px) 14px 42px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--pink-bright);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--pink));
+    }
+    .eyebrow::after { transform: rotate(180deg); }
+    h1 {
+      margin: 13px 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.3rem, 6vw, 4.8rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: .015em;
+      text-shadow: 0 3px 24px rgba(255, 151, 218, .24);
+    }
+    h1 .name-accent { color: var(--pink-bright); }
+    .hero-subtitle {
+      max-width: 660px;
+      margin: 0 auto;
+      color: #e3d8ed;
+      font-size: clamp(1rem, 2vw, 1.16rem);
+    }
+    .hero-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 7px 14px;
+      border: 1px solid rgba(255, 174, 225, .25);
+      border-radius: 999px;
+      color: #f0c9e7;
+      background: rgba(16, 10, 34, .45);
+      font-size: .84rem;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .panel {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 165, 222, .34);
+      border-radius: 22px;
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .05);
+    }
+    .panel::before {
+      content: "✿";
+      position: absolute;
+      top: 10px;
+      right: 17px;
+      color: rgba(255, 174, 225, .12);
+      font-size: 3rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .panel-inner { position: relative; z-index: 1; padding: 27px; }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 21px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+    }
+    .section-heading .flower { color: var(--pink); font-size: 1.45rem; }
+    .section-intro { margin: -9px 0 20px; color: var(--muted); font-size: .93rem; }
+
+    .profile-list { margin: 0; }
+    .profile-row {
+      display: grid;
+      grid-template-columns: 42px minmax(115px, .8fr) 1.2fr;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 181, 226, .13);
+    }
+    .profile-row:last-child { border-bottom: 0; }
+    .profile-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 11px;
+      color: var(--pink-bright);
+      background: rgba(255, 157, 217, .11);
+      font-size: 1.05rem;
+    }
+    .profile-label { color: #cdbbd9; font-size: .93rem; }
+    .profile-value { color: var(--white); font-weight: 600; overflow-wrap: anywhere; }
+
+    .interests-panel { margin-top: 20px; }
+    .interests-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(220px, .65fr);
+      gap: 22px;
+      align-items: center;
+    }
+    .interests-text {
+      max-width: 760px;
+      margin: 0;
+      color: #eaddec;
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+    .interests-text strong { color: var(--pink-bright); font-weight: 650; }
+    .interest-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 19px;
+    }
+    .interest-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 166, 222, .25);
+      border-radius: 999px;
+      color: #f5d9ee;
+      background: rgba(255, 154, 216, .08);
+      font-size: .86rem;
+    }
+    .interests-aside {
+      padding: 18px;
+      border: 1px solid rgba(255, 166, 222, .22);
+      border-radius: 17px;
+      color: #e5d5ea;
+      background: linear-gradient(145deg, rgba(255, 154, 216, .10), rgba(162, 133, 255, .07));
+    }
+    .interests-aside .aside-symbol {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--pink-bright);
+      font-size: 1.8rem;
+    }
+    .interests-aside p { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; line-height: 1.6; }
+
+    .links-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .social-link {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 14px;
+      border: 1px solid rgba(255, 166, 222, .28);
+      border-radius: 16px;
+      color: var(--white);
+      text-decoration: none;
+      background: linear-gradient(135deg, rgba(255, 154, 216, .10), rgba(162, 133, 255, .07));
+      transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .social-link:hover, .social-link:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(255, 185, 230, .72);
+      background: linear-gradient(135deg, rgba(255, 154, 216, .19), rgba(162, 133, 255, .14));
+      box-shadow: 0 10px 28px rgba(255, 104, 193, .12);
+      outline: none;
+    }
+    .social-icon {
+      display: grid;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 13px;
+      color: #fff2fb;
+      background: rgba(255, 158, 219, .15);
+      box-shadow: inset 0 0 0 1px rgba(255, 194, 231, .17);
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+    .social-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; }
+    .social-name { font-weight: 700; }
+    .social-handle { overflow: hidden; color: #cdbbd9; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+    .social-arrow { color: var(--pink); font-size: 1.2rem; }
+
+    .website-panel { margin-top: 20px; }
+    .website-content { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .website-copy { min-width: min(100%, 280px); flex: 1; }
+    .website-copy p { margin: 5px 0 0; color: var(--muted); font-size: .92rem; }
+    .site-address {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--pink-bright);
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+    .copy-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 10px 17px;
+      border: 1px solid rgba(255, 180, 227, .45);
+      border-radius: 999px;
+      color: var(--white);
+      background: rgba(255, 151, 216, .13);
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .copy-button:hover:not(:disabled) { transform: translateY(-2px); background: rgba(255, 151, 216, .23); }
+    .copy-button:focus-visible { outline: 2px solid var(--pink-bright); outline-offset: 3px; }
+    .copy-button:disabled { opacity: .45; cursor: not-allowed; }
+    .copy-status { width: 100%; min-height: 1.2em; color: var(--pink-bright); font-size: .82rem; }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 25px 5px 0;
+      color: rgba(231, 213, 239, .75);
+      font-size: .85rem;
+    }
+    footer .japanese { color: var(--pink-bright); letter-spacing: .08em; }
+    .to-top { color: #efd2e8; text-decoration: none; }
+    .to-top:hover { color: white; }
+
+    @media (max-width: 820px) {
+      .content-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 55px; }
+    }
+    @media (max-width: 560px) {
+      .page-shell { width: min(100% - 22px, 1120px); padding-top: 11px; }
+      .topbar { align-items: flex-start; flex-direction: column; padding: 12px 14px; }
+      .nav-links { gap: 4px; }
+      .nav-links a { padding: 6px 10px; font-size: .84rem; }
+      .hero { padding: 47px 7px 30px; }
+      .panel-inner { padding: 21px 17px; }
+      .section-heading { font-size: 1.35rem; }
+      .profile-row { grid-template-columns: 36px minmax(92px, .8fr) 1.2fr; gap: 7px; }
+      .profile-label, .profile-value { font-size: .88rem; }
+      .profile-icon { width: 31px; height: 31px; }
+      .links-grid { grid-template-columns: 1fr; }
+      .interests-layout { grid-template-columns: 1fr; }
+      .interests-aside { padding: 15px; }
+      .social-link { min-height: 64px; }
+      .website-content { align-items: stretch; flex-direction: column; }
+      .copy-button { width: 100%; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell" id="home">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Hanemi — на главную">
+        <span class="brand-mark" aria-hidden="true">月</span>
+        <span>HANEMI</span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#home">Главная</a>
+        <a href="#about">Обо мне</a>
+        <a href="#interests">Мои интересы</a>
+        <a href="#links">Мои ссылки</a>
+        <a href="#website">Мой сайт</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="welcome-title">
+        <div class="eyebrow">月夜のページ · Страница под луной</div>
+        <h1 id="welcome-title">Добро пожаловать,<br><span class="name-accent">дорогой гость!</span></h1>
+        <p class="hero-subtitle">Рад, что ты заглянул на мою страницу. Здесь немного обо мне и все мои основные профили в одном месте.</p>
+        <div class="hero-note"><span aria-hidden="true">✿</span> Оставайся немного — здесь уютно <span aria-hidden="true">✿</span></div>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel" id="about" aria-labelledby="about-title">
+          <div class="panel-inner">
+            <h2 class="section-heading" id="about-title"><span class="flower" aria-hidden="true">✿</span> Обо мне</h2>
+            <p class="section-intro">Немного личной информации</p>
+            <div class="profile-list">
+              <div class="profile-row">
+                <span class="profile-icon" aria-hidden="true">♙</span>
+                <span class="profile-label">Имя</span>
+                <span class="profile-value">Нурлыбек</span>
+              </div>
+              <div class="profile-row">
+                <span class="profile-icon" aria-hidden="true">✧</span>
+                <span class="profile-label">Фамилия</span>
+                <span class="profile-value">Аблаев</span>
+              </div>
+              <div class="profile-row">
+                <span class="profile-icon" aria-hidden="true">▦</span>
+                <span class="profile-label">Дата рождения</span>
+                <span class="profile-value">15 сентября 2007</span>
+              </div>
+              <div class="profile-row">
+                <span class="profile-icon" aria-hidden="true">⌖</span>
+                <span class="profile-label">Город</span>
+                <span class="profile-value">Байконур</span>
+              </div>
+              <div class="profile-row">
+                <span class="profile-icon" aria-hidden="true">▤</span>
+                <span class="profile-label">Учёба</span>
+                <span class="profile-value">БЭРТТ</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="links" aria-labelledby="links-title">
+          <div class="panel-inner">
+            <h2 class="section-heading" id="links-title"><span class="flower" aria-hidden="true">✿</span> Мои ссылки</h2>
+            <p class="section-intro">Найти меня в интернете можно здесь</p>
+            <div class="links-grid">
+              <a class="social-link" href="https://youtube.com/@hanemi-n" target="_blank" rel="noopener noreferrer">
+                <span class="social-icon" aria-hidden="true">▶</span>
+                <span class="social-copy"><span class="social-name">YouTube</span><span class="social-handle">@hanemi-n</span></span>
+                <span class="social-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="social-link" href="https://t.me/Hanemi_bn6" target="_blank" rel="noopener noreferrer">
+                <span class="social-icon" aria-hidden="true">➤</span>
+                <span class="social-copy"><span class="social-name">Telegram</span><span class="social-handle">@Hanemi_bn6</span></span>
+                <span class="social-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="social-link" href="https://www.tiktok.com/@killer6queen" target="_blank" rel="noopener noreferrer">
+                <span class="social-icon" aria-hidden="true">♪</span>
+                <span class="social-copy"><span class="social-name">TikTok</span><span class="social-handle">@killer6queen</span></span>
+                <span class="social-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="social-link" href="https://steamcommunity.com/profiles/76561199643947744/" target="_blank" rel="noopener noreferrer">
+                <span class="social-icon" aria-hidden="true">◎</span>
+                <span class="social-copy"><span class="social-name">Steam</span><span class="social-handle">Мой профиль</span></span>
+                <span class="social-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="social-link" href="https://discord.com/users/1196628012075077632" target="_blank" rel="noopener noreferrer">
+                <span class="social-icon" aria-hidden="true">◈</span>
+                <span class="social-copy"><span class="social-name">Discord</span><span class="social-handle">Мой профиль</span></span>
+                <span class="social-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel interests-panel" id="interests" aria-labelledby="interests-title">
+        <div class="panel-inner">
+          <h2 class="section-heading" id="interests-title"><span class="flower" aria-hidden="true">✿</span> Немного обо мне</h2>
+          <p class="section-intro">Мои увлечения и немного о характере</p>
+          <div class="interests-layout">
+            <div>
+              <p class="interests-text">
+                Люблю играть в <strong>видеоигры</strong> — можешь заглянуть в мой Steam или Discord.
+                Слушаю самую разную музыку, аниме смотрю время от времени — всё зависит от настроения.
+                Не против выбраться на прогулку с компанией, посидеть в бильярдном клубе или сходить
+                в боулинг. При знакомстве я немного стеснительный, но чем больше общаемся, тем
+                свободнее чувствую себя и тем более открытым становлюсь.
+              </p>
+              <div class="interest-tags" aria-label="Мои интересы">
+                <span class="interest-tag">🎮 Видеоигры</span>
+                <span class="interest-tag">♫ Музыка</span>
+                <span class="interest-tag">✦ Аниме</span>
+                <span class="interest-tag">🌸 Прогулки</span>
+                <span class="interest-tag">🎱 Бильярд</span>
+                <span class="interest-tag">🎳 Боулинг</span>
+              </div>
+            </div>
+            <aside class="interests-aside">
+              <span class="aside-symbol" aria-hidden="true">☾ ✿</span>
+              <p>«Не всегда легко начать разговор, но хорошее общение постепенно раскрывает людей».</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel website-panel" id="website" aria-labelledby="website-title">
+        <div class="panel-inner website-content">
+          <div class="website-copy">
+            <h2 class="section-heading" id="website-title"><span class="flower" aria-hidden="true">✿</span> Ссылка на мой сайт</h2>
+            <p id="site-help">Когда сайт будет опубликован в интернете, его адрес появится здесь.</p>
+            <a class="site-address" id="site-address" href="#home">Ссылка станет доступна после публикации</a>
+          </div>
+          <button class="copy-button" id="copy-site" type="button" disabled><span aria-hidden="true">⧉</span> Скопировать адрес</button>
+          <div class="copy-status" id="copy-status" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year">2026</span> HANEMI · Личная страница</span>
+      <span class="japanese">月の下で、また会いましょう。</span>
+      <a class="to-top" href="#home">Наверх ↑</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const year = document.getElementById('year');
+      const address = document.getElementById('site-address');
+      const help = document.getElementById('site-help');
+      const copyButton = document.getElementById('copy-site');
+      const status = document.getElementById('copy-status');
+      year.textContent = new Date().getFullYear();
+
+      const isPublished = window.location.protocol === 'https:' || window.location.protocol === 'http:';
+      if (isPublished) {
+        const pageUrl = new URL(window.location.href);
+        pageUrl.hash = '';
+        pageUrl.search = '';
+        address.href = pageUrl.toString();
+        address.textContent = pageUrl.toString();
+        help.textContent = 'Это публичный адрес текущей страницы. Им можно поделиться.';
+        copyButton.disabled = false;
+        copyButton.addEventListener('click', async function () {
+          try {
+            await navigator.clipboard.writeText(pageUrl.toString());
+            status.textContent = 'Ссылка скопирована!';
+          } catch (error) {
+            status.textContent = 'Не удалось скопировать автоматически. Скопируй адрес по ссылке выше.';
+          }
+        });
+      } else {
+        address.removeAttribute('href');
+        copyButton.disabled = true;
+        help.textContent = 'Сейчас сайт открыт с компьютера. После публикации на хостинге здесь автоматически появится его адрес.';
+      }
+    })();
+  </script>
+</body>
+</html>
